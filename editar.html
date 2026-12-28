@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Painel da loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="estilo.css"></head><body class="painel">
+<header class="topo larg"><h1>Painel da loja</h1><p>Mude o que quiser. Tudo fica guardado neste aparelho. Os clientes só veem depois que você tocar em <b>Publicar</b>.</p></header>
+<main class="larg" id="painel">Carregando…</main>
+<div class="fixo"><a class="btn claro" href="index.html?previa=1" id="ver">Ver como fica</a><button class="btn zap" id="publicar">Publicar</button></div>
+<dialog id="conexao" aria-labelledby="tcon"></dialog>
+<div class="recado" id="recado" role="status" hidden></div>
+<input type="file" id="arquivo" accept="image/*" hidden><input type="file" id="copia" accept="application/json,.json" hidden>
+<script src="comum.js"></script><script src="painel.js"></script></body></html>
