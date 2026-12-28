@@ -1,26 +1,26 @@
 {
  "loja": {
-  "nome": "Nome da Loja",
+  "nome": "Black Puff",
   "frase": "Escolha o produto e o sabor. O pedido vai pelo WhatsApp.",
-  "whatsapp": "",
-  "logo": ""
+  "whatsapp": "45 9837-2822",
+  "logo": "fotos/my7sfsv30cdor.jpg"
  },
  "marcas": [
   {
    "id": "m1",
-   "nome": "Marca 1",
+   "nome": "Ignite",
    "frase": "Frase da marca",
    "fundo": "#cfd8dc",
    "destaque": "#f5bd2e",
    "produtos": [
     {
      "id": "p1",
-     "nome": "Produto 1",
-     "descricao": "Descrição curta do produto",
-     "preco": 39.9,
+     "nome": "Ignite",
+     "descricao": "Contem 5k puff",
+     "preco": 80,
      "promoQtd": 2,
-     "promoPreco": 70,
-     "foto": "",
+     "promoPreco": 150,
+     "foto": "fotos/my7sfugmxdhx5.jpg",
      "disponivel": true,
      "tamanhos": [],
      "sabores": [
