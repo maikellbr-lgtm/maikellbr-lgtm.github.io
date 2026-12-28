@@ -12,11 +12,16 @@ function textoSobre(cor) {
   return 1.05 / (l + 0.05) >= (l + 0.05) / 0.0585 ? '#ffffff' : '#1b1b1b';
 }
 
-// Desenho mostrado enquanto o produto não tem foto.
-function desenho(cor, tira) {
-  const pe = `<path d="M50 8C24 8 14 34 18 66c3 24 8 38 6 62-2 30 8 48 28 48s31-18 28-48c-2-22 5-38 6-62C88 32 76 8 50 8Z" fill="${hex(cor)}"/>
-    <path d="M50 38C40 58 26 70 21 92M50 38c10 20 26 32 31 54" fill="none" stroke="${hex(tira)}" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="37" r="6" fill="${hex(tira)}"/>`;
-  return `<svg viewBox="0 0 230 190" aria-hidden="true"><g transform="rotate(-7 60 95) translate(6 2)">${pe}</g><g transform="translate(224 2) scale(-1 1) rotate(-7 60 95)">${pe}</g></svg>`;
+// Mostrado enquanto o produto não tem foto: a primeira letra do nome.
+const semFoto = (nome, cor) => `<div class="semfoto" style="--d:${hex(cor)}" aria-hidden="true">${esc([...String(nome || '?').trim()][0] || '?')}</div>`;
+
+// Catálogos e rascunhos antigos usavam "cores"; agora são "sabores".
+function normalizar(d) {
+  d?.marcas?.forEach(m => m.produtos?.forEach(p => {
+    p.sabores ??= (p.cores || []).map(c => ({nome: c.nome, disponivel: c.disponivel}));
+    delete p.cores;
+  }));
+  return d;
 }
 
 // Rascunho guardado no aparelho (IndexedDB aguenta fotos; localStorage não).
@@ -33,12 +38,12 @@ function banco(modo, acao) {
     };
   });
 }
-const lerRascunho = () => banco('readonly', s => s.get('rascunho'));
+const lerRascunho = async () => normalizar(await banco('readonly', s => s.get('rascunho')));
 const gravarRascunho = d => banco('readwrite', s => s.put(d, 'rascunho'));
 const apagarRascunho = () => banco('readwrite', s => s.delete('rascunho'));
 
 async function lerPublicado() {
   const r = await fetch('catalogo.json', {cache: 'no-store'});
   if (!r.ok) throw new Error('Catálogo não encontrado');
-  return r.json();
+  return normalizar(await r.json());
 }

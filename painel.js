@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const PALETAS = [['#d8ecf3','#0b5c7d'],['#fbe6c8','#a8431c'],['#d9eedb','#1d6b41'],['#f9dbe2','#9b2348'],['#fff0b3','#1d2326'],['#e4dff5','#4b3391'],['#1d2326','#f5bd2e'],['#0b3d5c','#ff8a5c']];
+const PALETAS = [['#cfd8dc','#f5bd2e'],['#b5d3f0','#6fb1ff'],['#b9e4c9','#5fd08a'],['#f2b8c6','#ff7d9c'],['#d3c2f0','#b592ff'],['#f5c9a3','#ff9a4d'],['#e8a0a0','#ff6a5f'],['#ffffff','#ffffff']]; // [fumaça, botões]
 let dados, abertos = new Set(), alvoFoto, fila = Promise.resolve();
 
 function avisar(t, ms = 3500) {
@@ -31,26 +31,26 @@ const foto = (c, vazio) => `<div><div class="mini">${pegar(c) ? `<img src="${esc
 
 function produto(p, c, m) {
   return `<details class="prod" data-id="${esc(p.id)}" ${abertos.has(p.id) ? 'open' : ''}><summary>${esc(p.nome) || 'Sem nome'} <small>${reais(p.preco)}${p.disponivel ? '' : ', em falta'}</small></summary><div class="corpo">
-  ${foto(c + '.foto', desenho(p.cores[0]?.cor || m.destaque, m.destaque))}
-  <div class="dois">${campo(c + '.nome', 'Nome do chinelo')}${campo(c + '.descricao', 'Descrição curta')}${campo(c + '.preco', 'Preço de 1 par (R$)', 'preco')}</div>
-  <div class="dois">${campo(c + '.promoQtd', 'Promoção: quantos pares', 'numero', 'Exemplo: 2. Deixe vazio se não tiver.')}${campo(c + '.promoPreco', 'Promoção: preço de todos (R$)', 'preco', 'Exemplo: 70,00')}</div>
+  ${foto(c + '.foto', semFoto(p.nome, m.destaque))}
+  <div class="dois">${campo(c + '.nome', 'Nome do produto')}${campo(c + '.descricao', 'Descrição curta')}${campo(c + '.preco', 'Preço de 1 unidade (R$)', 'preco')}</div>
+  <div class="dois">${campo(c + '.promoQtd', 'Promoção: quantas unidades', 'numero', 'Exemplo: 2. Deixe vazio se não tiver.')}${campo(c + '.promoPreco', 'Promoção: preço de todos (R$)', 'preco', 'Exemplo: 70,00')}</div>
   ${check(c + '.disponivel', 'Tem para vender')}
-  <div><b>Cores</b>${p.cores.map((x, i) => `<div class="cor"><input type="color" aria-label="Escolher a cor" data-c="${c}.cores.${i}.cor" data-t="cor" value="${hex(x.cor)}"><input type="text" aria-label="Nome da cor" data-c="${c}.cores.${i}.nome" data-t="texto" value="${esc(x.nome)}">${check(`${c}.cores.${i}.disponivel`, 'Tem')}${bt('apagar', `${c}.cores.${i}`, 'Tirar', 'perigo')}</div>`).join('')}
-  ${bt('novacor', c + '.cores', '+ Pôr outra cor')}</div>
-  ${campo(c + '.tamanhos', 'Tamanhos', 'lista', 'Separe com vírgula: 35/36, 37/38, 39/40')}
-  <div class="acoes">${bt('subir', c, 'Mover para cima')}${bt('descer', c, 'Mover para baixo')}${bt('apagar', c, 'Apagar chinelo', 'perigo')}</div></div></details>`;
+  <div><b>Sabores</b>${p.sabores.map((x, i) => `<div class="cor"><input type="text" aria-label="Nome do sabor" data-c="${c}.sabores.${i}.nome" data-t="texto" value="${esc(x.nome)}">${check(`${c}.sabores.${i}.disponivel`, 'Tem')}${bt('apagar', `${c}.sabores.${i}`, 'Tirar', 'perigo')}</div>`).join('')}
+  ${bt('novosabor', c + '.sabores', '+ Pôr outro sabor')}</div>
+  ${campo(c + '.tamanhos', 'Tamanhos (opcional)', 'lista', 'Separe com vírgula: P, M, G. Deixe vazio se não tiver.')}
+  <div class="acoes">${bt('subir', c, 'Mover para cima')}${bt('descer', c, 'Mover para baixo')}${bt('apagar', c, 'Apagar produto', 'perigo')}</div></div></details>`;
 }
 function marca(m, i) {
   const c = 'marcas.' + i;
-  return `<details class="caixa m" data-id="${esc(m.id)}" style="--d:${hex(m.destaque)}" ${abertos.has(m.id) ? 'open' : ''}><summary>${esc(m.nome) || 'Sem nome'} <small>${m.produtos.length} ${m.produtos.length === 1 ? 'chinelo' : 'chinelos'}</small></summary><div class="corpo">
+  return `<details class="caixa m" data-id="${esc(m.id)}" style="--d:${hex(m.destaque)}" ${abertos.has(m.id) ? 'open' : ''}><summary>${esc(m.nome) || 'Sem nome'} <small>${m.produtos.length} ${m.produtos.length === 1 ? 'produto' : 'produtos'}</small></summary><div class="corpo">
   <div class="dois">${campo(c + '.nome', 'Nome da marca')}${campo(c + '.frase', 'Frase da marca')}</div>
   <div><b>Cores da marca</b><p style="margin-bottom:8px">Toque em uma combinação pronta ou escolha as suas.</p><div class="paletas">${PALETAS.map(([f, d], n) => `<button type="button" class="pal" data-a="paleta" data-alvo="${c}" data-n="${n}" aria-label="Combinação ${n + 1}" aria-pressed="${m.fundo === f && m.destaque === d}"><i style="background:${f}"></i><i style="background:${d}"></i></button>`).join('')}</div></div>
-  <div class="dois">${campo(c + '.fundo', 'Cor do fundo', 'cor')}${campo(c + '.destaque', 'Cor dos botões', 'cor')}</div>
-  <div><b>Chinelos desta marca</b>${m.produtos.map((p, j) => produto(p, `${c}.produtos.${j}`, m)).join('')}<div style="margin-top:14px">${bt('novoproduto', c + '.produtos', '+ Pôr outro chinelo', '')}</div></div>
+  <div class="dois">${campo(c + '.fundo', 'Cor da fumaça', 'cor')}${campo(c + '.destaque', 'Cor dos botões', 'cor')}</div>
+  <div><b>Produtos desta marca</b>${m.produtos.map((p, j) => produto(p, `${c}.produtos.${j}`, m)).join('')}<div style="margin-top:14px">${bt('novoproduto', c + '.produtos', '+ Pôr outro produto', '')}</div></div>
   <div class="acoes">${bt('subir', c, 'Mover marca para cima')}${bt('descer', c, 'Mover marca para baixo')}${bt('apagar', c, 'Apagar marca', 'perigo')}</div></div></details>`;
 }
 function desenhar() {
-  $('#painel').innerHTML = `<section class="caixa"><h2>Sua loja</h2><div class="corpo"><div class="dois">${campo('loja.nome', 'Nome da loja')}${campo('loja.whatsapp', 'WhatsApp com DDD', 'fone', 'Exemplo: 11 91234-5678')}</div>${campo('loja.frase', 'Frase de boas-vindas')}<div><b>Logo (opcional)</b>${foto('loja.logo', 'Sem logo')}</div></div></section>
+  $('#painel').innerHTML = `<section class="caixa"><h2>Sua loja</h2><div class="corpo"><div class="dois">${campo('loja.nome', 'Nome da loja', 'texto', 'Aparece no topo do site e na mensagem do pedido.')}${campo('loja.whatsapp', 'WhatsApp com DDD', 'fone', 'Exemplo: 11 91234-5678')}</div>${campo('loja.frase', 'Frase de boas-vindas')}<div><b>Logo (opcional)</b>${foto('loja.logo', 'Sem logo')}</div></div></section>
   ${dados.marcas.map(marca).join('')}
   <div style="margin-bottom:28px">${bt('novamarca', 'marcas', '+ Pôr outra marca', '')}</div>
   <section class="caixa"><h2>Segurança</h2><div class="acoes">${bt('baixar', '', 'Baixar uma cópia')}${bt('abrircopia', '', 'Abrir uma cópia')}${bt('conexao', '', 'Configurar publicação')}${bt('descartar', '', 'Desfazer tudo que não publiquei', 'perigo')}</div></section>`;
@@ -69,15 +69,15 @@ document.addEventListener('change', e => {
   if (e.target.dataset.t === 'preco') e.target.value = preco(pegar(c));
   const d = e.target.closest('details'); if (!d) return;
   const o = pegar(c.match(/^marcas\.\d+(\.produtos\.\d+)?/)[0]), s = d.querySelector('summary');
-  s.innerHTML = `${esc(o.nome) || 'Sem nome'} <small>${o.produtos ? o.produtos.length + (o.produtos.length === 1 ? ' chinelo' : ' chinelos') : reais(o.preco) + (o.disponivel ? '' : ', em falta')}</small>`;
+  s.innerHTML = `${esc(o.nome) || 'Sem nome'} <small>${o.produtos ? o.produtos.length + (o.produtos.length === 1 ? ' produto' : ' produtos') : reais(o.preco) + (o.disponivel ? '' : ', em falta')}</small>`;
   if (o.produtos) d.style.setProperty('--d', hex(o.destaque));
 });
 
 const acoes = {
   foto: c => { alvoFoto = c; $('#arquivo').click(); },
   semfoto: c => { por(c, ''); por(c + 'Arquivo', ''); },
-  novacor: c => pegar(c).push({nome: 'Nova cor', cor: '#1f5fa8', disponivel: true}),
-  novoproduto: c => { const id = novoId(); abertos.add(id); pegar(c).push({id, nome: 'Novo chinelo', descricao: '', preco: 0, promoQtd: 0, promoPreco: 0, foto: '', disponivel: true, tamanhos: ['35/36', '37/38', '39/40', '41/42'], cores: []}); },
+  novosabor: c => pegar(c).push({nome: 'Novo sabor', disponivel: true}),
+  novoproduto: c => { const id = novoId(); abertos.add(id); pegar(c).push({id, nome: 'Novo produto', descricao: '', preco: 0, promoQtd: 0, promoPreco: 0, foto: '', disponivel: true, tamanhos: [], sabores: []}); },
   novamarca: () => { const id = 'm' + novoId(), [fundo, destaque] = PALETAS[dados.marcas.length % PALETAS.length]; abertos.add(id); dados.marcas.push({id, nome: 'Nova marca', frase: '', fundo, destaque, produtos: []}); },
   paleta: (c, b) => { [pegar(c).fundo, pegar(c).destaque] = PALETAS[b.dataset.n]; },
   apagar: c => { const k = c.split('.'), i = +k.pop(), l = pegar(k.join('.')); if (!confirm(`Apagar "${l[i].nome}"?`)) return false; l.splice(i, 1); },
@@ -110,8 +110,8 @@ $('#arquivo').onchange = async e => {
 $('#copia').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
-    const d = JSON.parse(await f.text());
-    if (!d.loja || !d.marcas.every(m => m.id && m.produtos.every(p => p.id && Array.isArray(p.cores) && Array.isArray(p.tamanhos)))) throw 0;
+    const d = normalizar(JSON.parse(await f.text()));
+    if (!d.loja || !d.marcas.every(m => m.id && m.produtos.every(p => p.id && Array.isArray(p.sabores) && Array.isArray(p.tamanhos)))) throw 0;
     if (!confirm('Trocar tudo que está no painel por esta cópia?')) return;
     dados = d; guardar(); desenhar(); avisar('Cópia aberta.');
   } catch { avisar('Este arquivo não é uma cópia da loja.'); }

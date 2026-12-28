@@ -1,89 +1,68 @@
 {
  "loja": {
-  "nome": "Loja de Chinelos",
-  "frase": "Escolha o chinelo, a cor e o tamanho. O pedido vai pelo WhatsApp.",
+  "nome": "Nome da Loja",
+  "frase": "Escolha o produto e o sabor. O pedido vai pelo WhatsApp.",
   "whatsapp": "",
   "logo": ""
  },
  "marcas": [
   {
    "id": "m1",
-   "nome": "Maré Alta",
-   "frase": "Leves, para o dia a dia",
-   "fundo": "#d8ecf3",
-   "destaque": "#0b5c7d",
+   "nome": "Marca 1",
+   "frase": "Frase da marca",
+   "fundo": "#cfd8dc",
+   "destaque": "#f5bd2e",
    "produtos": [
     {
      "id": "p1",
-     "nome": "Clássico",
-     "descricao": "Tira fina e solado macio",
+     "nome": "Produto 1",
+     "descricao": "Descrição curta do produto",
      "preco": 39.9,
      "promoQtd": 2,
      "promoPreco": 70,
      "foto": "",
      "disponivel": true,
-     "tamanhos": [
-      "33/34",
-      "35/36",
-      "37/38",
-      "39/40",
-      "41/42",
-      "43/44"
-     ],
-     "cores": [
+     "tamanhos": [],
+     "sabores": [
       {
-       "nome": "Azul",
-       "cor": "#1f5fa8",
+       "nome": "Morango",
        "disponivel": true
       },
       {
-       "nome": "Preto",
-       "cor": "#222222",
+       "nome": "Menta",
        "disponivel": true
       },
       {
-       "nome": "Branco",
-       "cor": "#f4f1ea",
+       "nome": "Uva",
        "disponivel": true
       },
       {
-       "nome": "Turquesa",
-       "cor": "#23a6a3",
+       "nome": "Melancia",
        "disponivel": true
       }
      ]
     },
     {
      "id": "p2",
-     "nome": "Listrado",
-     "descricao": "Tira larga e firme",
+     "nome": "Produto 2",
+     "descricao": "Descrição curta do produto",
      "preco": 49.9,
      "promoQtd": 0,
      "promoPreco": 0,
      "foto": "",
      "disponivel": true,
-     "tamanhos": [
-      "33/34",
-      "35/36",
-      "37/38",
-      "39/40",
-      "41/42",
-      "43/44"
-     ],
-     "cores": [
+     "tamanhos": [],
+     "sabores": [
       {
-       "nome": "Coral",
-       "cor": "#f0624d",
+       "nome": "Manga",
        "disponivel": true
       },
       {
-       "nome": "Azul",
-       "cor": "#1f5fa8",
+       "nome": "Limão",
        "disponivel": true
       },
       {
-       "nome": "Areia",
-       "cor": "#d9b98a",
+       "nome": "Coco",
        "disponivel": false
       }
      ]
@@ -92,75 +71,57 @@
   },
   {
    "id": "m2",
-   "nome": "Pé na Areia",
-   "frase": "Conforto para caminhar",
-   "fundo": "#fbe6c8",
-   "destaque": "#a8431c",
+   "nome": "Marca 2",
+   "frase": "Frase da marca",
+   "fundo": "#b5d3f0",
+   "destaque": "#6fb1ff",
    "produtos": [
     {
      "id": "p3",
-     "nome": "Conforto",
-     "descricao": "Palmilha alta, não machuca",
+     "nome": "Produto 3",
+     "descricao": "Descrição curta do produto",
      "preco": 69.9,
      "promoQtd": 2,
      "promoPreco": 130,
      "foto": "",
      "disponivel": true,
-     "tamanhos": [
-      "33/34",
-      "35/36",
-      "37/38",
-      "39/40",
-      "41/42",
-      "43/44"
-     ],
-     "cores": [
+     "tamanhos": [],
+     "sabores": [
       {
-       "nome": "Areia",
-       "cor": "#d9b98a",
+       "nome": "Maçã verde",
        "disponivel": true
       },
       {
-       "nome": "Preto",
-       "cor": "#222222",
+       "nome": "Pêssego",
        "disponivel": true
       },
       {
-       "nome": "Vinho",
-       "cor": "#7a2438",
+       "nome": "Abacaxi",
        "disponivel": true
       }
      ]
     },
     {
      "id": "p4",
-     "nome": "Feminino Slim",
-     "descricao": "Delicado, com tira estreita",
+     "nome": "Produto 4",
+     "descricao": "Descrição curta do produto",
      "preco": 54.9,
      "promoQtd": 0,
      "promoPreco": 0,
      "foto": "",
      "disponivel": true,
-     "tamanhos": [
-      "33/34",
-      "35/36",
-      "37/38",
-      "39/40"
-     ],
-     "cores": [
+     "tamanhos": [],
+     "sabores": [
       {
-       "nome": "Rosa",
-       "cor": "#e88aa6",
+       "nome": "Morango",
        "disponivel": true
       },
       {
-       "nome": "Coral",
-       "cor": "#f0624d",
+       "nome": "Baunilha",
        "disponivel": true
       },
       {
-       "nome": "Branco",
-       "cor": "#f4f1ea",
+       "nome": "Café",
        "disponivel": true
       }
      ]
@@ -169,75 +130,57 @@
   },
   {
    "id": "m3",
-   "nome": "Trópico",
-   "frase": "Cores fortes de verão",
-   "fundo": "#d9eedb",
-   "destaque": "#1d6b41",
+   "nome": "Marca 3",
+   "frase": "Frase da marca",
+   "fundo": "#b9e4c9",
+   "destaque": "#5fd08a",
    "produtos": [
     {
      "id": "p5",
-     "nome": "Folhagem",
-     "descricao": "Solado grosso e antiderrapante",
+     "nome": "Produto 5",
+     "descricao": "Descrição curta do produto",
      "preco": 59.9,
      "promoQtd": 0,
      "promoPreco": 0,
      "foto": "",
      "disponivel": true,
-     "tamanhos": [
-      "33/34",
-      "35/36",
-      "37/38",
-      "39/40",
-      "41/42",
-      "43/44"
-     ],
-     "cores": [
+     "tamanhos": [],
+     "sabores": [
       {
-       "nome": "Verde",
-       "cor": "#2f7d4f",
+       "nome": "Maracujá",
        "disponivel": true
       },
       {
-       "nome": "Amarelo",
-       "cor": "#f5bd2e",
+       "nome": "Uva",
        "disponivel": true
       },
       {
-       "nome": "Turquesa",
-       "cor": "#23a6a3",
+       "nome": "Menta",
        "disponivel": true
       }
      ]
     },
     {
      "id": "p6",
-     "nome": "Infantil",
-     "descricao": "Com elástico atrás, não sai do pé",
+     "nome": "Produto 6",
+     "descricao": "Descrição curta do produto",
      "preco": 34.9,
      "promoQtd": 2,
      "promoPreco": 60,
      "foto": "",
      "disponivel": true,
-     "tamanhos": [
-      "23/24",
-      "25/26",
-      "27/28",
-      "29/30"
-     ],
-     "cores": [
+     "tamanhos": [],
+     "sabores": [
       {
-       "nome": "Amarelo",
-       "cor": "#f5bd2e",
+       "nome": "Limão",
        "disponivel": true
       },
       {
-       "nome": "Rosa",
-       "cor": "#e88aa6",
+       "nome": "Melancia",
        "disponivel": true
       },
       {
-       "nome": "Azul",
-       "cor": "#1f5fa8",
+       "nome": "Cereja",
        "disponivel": true
       }
      ]
